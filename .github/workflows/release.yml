@@ -1,14 +1,17 @@
 name: Release
 
-# Publishes both packages to npm when a tag like v0.1.0 is pushed.
-# Needs the repository secret NPM_TOKEN (an npm "Automation" or granular publish token).
+# Publishes both packages to npm when a tag like v1.2.3 is pushed.
+#
+# Uses npm Trusted Publishing (OIDC): no npm token is stored anywhere. Each package must have
+# a trusted publisher set up on npmjs.com (package → Settings → Trusted publishing → GitHub Actions,
+# repository rajatbyte/ngx-lume, workflow release.yml). Provenance is added automatically.
 on:
   push:
     tags: ['v*']
 
 permissions:
-  contents: write
-  id-token: write
+  contents: write   # create the GitHub release
+  id-token: write   # let npm verify this workflow (Trusted Publishing)
 
 jobs:
   publish:
@@ -20,6 +23,9 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
           registry-url: https://registry.npmjs.org
+
+      # Trusted Publishing needs npm 11.5.1 or newer.
+      - run: npm install -g npm@latest
       - run: npm ci
       - run: npm test
       - run: npm run build:libs
@@ -32,17 +38,17 @@ jobs:
             if [ "$V" != "$TAG" ]; then echo "::error::$lib is $V but tag is $TAG"; exit 1; fi
           done
 
-      - name: Publish @ngxlume/coachmark
-        working-directory: dist/coachmark
-        run: npm publish --access public --provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-
-      - name: Publish @ngxlume/spotlight
-        working-directory: dist/spotlight
-        run: npm publish --access public --provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Publish packages
+        run: |
+          for lib in coachmark spotlight; do
+            NAME=$(node -p "require('./dist/$lib/package.json').name")
+            VERSION=$(node -p "require('./dist/$lib/package.json').version")
+            if npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
+              echo "$NAME@$VERSION is already on npm — skipping."
+            else
+              (cd "dist/$lib" && npm publish --access public)
+            fi
+          done
 
       - name: GitHub release
         uses: softprops/action-gh-release@v2

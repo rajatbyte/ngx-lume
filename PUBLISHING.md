@@ -13,7 +13,20 @@ Both packages are released together with the same version.
    git branch -M main
    git push -u origin main
    ```
-4. **Automated releases (optional)** — on npmjs.com create an access token that can publish, and add it to the GitHub repository as the secret `NPM_TOKEN` (Settings → Secrets and variables → Actions).
+4. **First publish (by hand, once)** — Trusted Publishing can only be switched on for a package that already exists on npm, so the very first version is published from your machine:
+   ```bash
+   npm login                      # your npm account, with 2FA
+   npm run build:libs
+   cd dist/coachmark && npm publish --access public
+   cd ../spotlight && npm publish --access public
+   ```
+5. **Trusted Publishing (no tokens)** — on npmjs.com, for **each** package (`@ngxlume/coachmark` and `@ngxlume/spotlight`): package page → **Settings** → **Trusted publishing** → **GitHub Actions**, then enter:
+   - Organization or user: `rajatbyte`
+   - Repository: `ngx-lume`
+   - Workflow filename: `release.yml`
+   - Environment: leave empty
+
+   Optionally, under the same Settings page, set **Publishing access** to *Require two-factor authentication and disallow tokens* — trusted publishing still works, and no token can ever publish.
 
 ## Release checklist
 
@@ -31,11 +44,11 @@ Then publish **either** automatically **or** by hand.
 ### Automatically (GitHub Actions)
 
 ```bash
-git tag v1.0.0
-git push origin main --tags
+git tag v1.1.0
+git push origin v1.1.0
 ```
 
-The **Release** workflow runs the tests, checks the tag matches both package versions, publishes both packages and creates a GitHub release.
+The **Release** workflow runs the tests, checks the tag matches both package versions, publishes any package version not yet on npm (through Trusted Publishing, with provenance) and creates a GitHub release. No npm token is needed.
 
 ### By hand
 

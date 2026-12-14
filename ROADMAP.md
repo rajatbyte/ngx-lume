@@ -28,8 +28,8 @@ See [README.md](README.md) for usage, [CHANGELOG.md](CHANGELOG.md) for changes a
 
 - [x] GitHub repository URL in both `projects/*/package.json` (`repository`, `homepage`, `bugs`).
 - [x] npm organisation `ngxlume` created.
-- [ ] Add the `NPM_TOKEN` secret to the GitHub repository.
-- [ ] Commit, push, tag `v1.0.0` (see PUBLISHING.md).
+- [ ] Publish 1.0.0 by hand, then set up npm Trusted Publishing for both packages (see PUBLISHING.md).
+- [x] Commit, push, tag `v1.0.0`.
 
 ## Ideas for later
 
