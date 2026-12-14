@@ -1,12 +1,21 @@
 {
   "name": "ngxlume",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "npm run test:coachmark && npm run test:spotlight",
+    "build:libs": "ng build coachmark && ng build spotlight && node scripts/copy-package-files.mjs",
+    "demo": "ng serve demo",
+    "watch:coachmark": "ng build coachmark --watch --configuration development",
+    "watch:spotlight": "ng build spotlight --watch --configuration development",
+    "test:coachmark": "ng test coachmark --watch=false",
+    "test:spotlight": "ng test spotlight --watch=false",
+    "build:demo": "ng build demo",
+    "pack:libs": "npm run build:libs && cd dist/coachmark && npm pack && cd ../spotlight && npm pack",
+    "release:check": "npm test && npm run build:libs && npm run build:demo && cd dist/coachmark && npm publish --dry-run && cd ../spotlight && npm publish --dry-run"
   },
   "private": true,
   "packageManager": "npm@10.9.4",
@@ -18,12 +27,24 @@
     "@angular/platform-browser": "^21.2.0",
     "@angular/router": "^21.2.0",
     "rxjs": "~7.8.0",
-    "tslib": "^2.3.0"
+    "tslib": "^2.3.0",
+    "zone.js": "~0.16.0"
   },
   "devDependencies": {
+    "@angular/build": "^21.2.17",
     "@angular/cli": "^21.2.14",
     "@angular/compiler-cli": "^21.2.0",
+    "jsdom": "^28.0.0",
+    "ng-packagr": "^21.2.0",
     "prettier": "^3.8.1",
-    "typescript": "~5.9.2"
+    "typescript": "~5.9.2",
+    "vitest": "^4.0.8"
+  },
+  "engines": {
+    "node": "^20.19.0 || ^22.12.0 || >=24.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rajatbyte/ngx-lume.git"
   }
 }

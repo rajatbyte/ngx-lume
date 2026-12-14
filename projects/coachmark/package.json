@@ -1,0 +1,36 @@
+{
+  "name": "@ngxlume/coachmark",
+  "version": "1.0.0",
+  "description": "Circular coachmark overlay and guided tours for Angular 20+, with or without Ionic.",
+  "keywords": [
+    "angular",
+    "coachmark",
+    "onboarding",
+    "tour",
+    "walkthrough",
+    "tooltip",
+    "ionic"
+  ],
+  "license": "MIT",
+  "author": "Rajat Vishwakarma <decodejarvis@gmail.com>",
+  "homepage": "https://github.com/rajatbyte/ngx-lume#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rajatbyte/ngx-lume.git",
+    "directory": "projects/coachmark"
+  },
+  "bugs": {
+    "url": "https://github.com/rajatbyte/ngx-lume/issues"
+  },
+  "peerDependencies": {
+    "@angular/common": ">=20.0.0 <22.0.0",
+    "@angular/core": ">=20.0.0 <22.0.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false
+}

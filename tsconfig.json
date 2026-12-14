@@ -3,6 +3,10 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
+    "paths": {
+      "@ngxlume/coachmark": ["./dist/coachmark"],
+      "@ngxlume/spotlight": ["./dist/spotlight"]
+    },
     "strict": true,
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,
@@ -21,5 +25,22 @@
     "strictInputAccessModifiers": true,
     "strictTemplates": true
   },
-  "files": []
+  "files": [],
+  "references": [
+    {
+      "path": "./projects/coachmark/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/coachmark/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/spotlight/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/spotlight/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/demo/tsconfig.app.json"
+    }
+  ]
 }

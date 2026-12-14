@@ -1,0 +1,215 @@
+/*
+ * Theming — set any of these on :root (or <body> / <ion-app>):
+ *   --lume-color-rgb                    main colour as "r, g, b"           (default: Ionic primary, then 90, 140, 255)
+ *   --lume-coachmark-dim                dimmed page colour                 (default: rgba(0, 0, 0, 0.3))
+ *   --lume-coachmark-backdrop           expanding circle colour            (default: rgba(0, 0, 0, 0.45))
+ *   --lume-coachmark-text-color         popover text                       (default: #fff)
+ *   --lume-coachmark-font-size          popover body size                  (default: 14px)
+ *   --lume-coachmark-font-family        popover font                       (default: inherit from page)
+ *   --lume-coachmark-ring-size          diameter of the coloured ring; 0 = no ring (default: 0)
+ *   --lume-coachmark-soft-size          blurred circle around the target   (default: 100px)
+ *   --lume-coachmark-icon-size          white icon circle                  (default: 50px)
+ *   --lume-coachmark-icon-color         icon colour                        (default: #1a1a1a)
+ *   --lume-coachmark-icon-bg            inner circle behind the icon       (default: #fff)
+ *   --lume-coachmark-soft-color         blurred circle around the icon     (default: main colour at 50%)
+ *   --lume-coachmark-ring-color         coloured ring                      (default: main colour at 90%)
+ *   --lume-coachmark-button-bg          main button background             (default: #fff)
+ *   --lume-coachmark-button-color       main button text                   (default: main colour)
+ *   --lume-coachmark-button-outline-color  Skip button text and border     (default: #fff)
+ *   --lume-coachmark-button-radius      button corner radius               (default: 6px)
+ * All colour variables take any CSS colour (#hex, rgb(), rgba(), named).
+ */
+:host {
+  --_rgb: var(--lume-color-rgb, var(--ion-color-primary-rgb, 90, 140, 255));
+  --_soft: var(--lume-coachmark-soft-size, 100px);
+  --_icon: var(--lume-coachmark-icon-size, 50px);
+  --_ring: max(var(--lume-coachmark-ring-size, 0px), var(--_soft));
+  --_gap: calc(var(--_icon) / 2 + 25px);
+}
+
+.lume-overlay {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--lume-coachmark-dim, rgba(0, 0, 0, 0.3));
+}
+
+.lume-backdrop {
+  --backdrop-size: 240vmax;
+  position: absolute;
+  width: var(--backdrop-size);
+  height: var(--backdrop-size);
+  border-radius: 50%;
+  background: var(--lume-coachmark-backdrop, rgba(0, 0, 0, 0.45));
+  transform: translate(-50%, -50%) scale(0);
+  transform-origin: center;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.lume-circle {
+  position: absolute;
+  width: var(--_ring);
+  height: var(--_ring);
+  border-radius: 50%;
+  box-sizing: border-box;
+  border: calc((var(--_ring) - var(--_soft)) / 2) solid var(--lume-coachmark-ring-color, rgba(var(--_rgb), 0.9));
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.lume-soft {
+  position: absolute;
+  width: var(--_soft);
+  height: var(--_soft);
+  border-radius: 50%;
+  background: var(--lume-coachmark-soft-color, rgba(var(--_rgb), 0.5));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.lume-icon {
+  width: var(--_icon);
+  height: var(--_icon);
+  border-radius: 50%;
+  background: var(--lume-coachmark-icon-bg, #fff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--lume-coachmark-icon-color, #1a1a1a);
+  font-size: 25px;
+  z-index: 1;
+}
+
+.lume-icon__svg {
+  width: 55%;
+  height: 55%;
+}
+
+/* ---------- popover text ---------- */
+
+.lume-popover {
+  position: absolute;
+  z-index: 2;
+  max-width: 60vw;
+  width: max-content;
+  padding: 0 12px;
+  font-size: var(--lume-coachmark-font-size, 14px);
+  font-family: var(--lume-coachmark-font-family, inherit);
+  line-height: 1.4;
+  color: var(--lume-coachmark-text-color, #fff);
+  text-align: center;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  pointer-events: auto;
+}
+
+.lume-popover__header {
+  margin: 0 0 6px;
+  font-size: 1.15em;
+  font-weight: 600;
+}
+
+.lume-popover__body {
+  margin: 0 0 12px;
+}
+
+.lume-popover__footer {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 0;
+}
+
+.text-left .lume-popover__footer { justify-content: flex-end; }
+.text-right .lume-popover__footer { justify-content: flex-start; }
+
+.lume-popover__progress {
+  font-size: 0.85em;
+  opacity: 0.85;
+  margin-inline-end: 4px;
+}
+
+.lume-btn {
+  font: inherit;
+  font-size: 0.9em;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: var(--lume-coachmark-button-radius, 6px);
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.lume-btn--outline {
+  background: transparent;
+  color: var(--lume-coachmark-button-outline-color, #fff);
+  border-color: var(--lume-coachmark-button-outline-color, #fff);
+}
+
+.lume-btn--solid {
+  background: var(--lume-coachmark-button-bg, #fff);
+  border-color: var(--lume-coachmark-button-bg, #fff);
+  color: var(--lume-coachmark-button-color, rgb(var(--_rgb)));
+}
+
+.lume-btn:focus-visible {
+  outline: 2px solid var(--lume-coachmark-button-outline-color, #fff);
+  outline-offset: 2px;
+}
+
+/* Text position relative to the icon */
+.text-top .lume-popover { bottom: calc(50% + var(--_gap)); }
+.text-bottom .lume-popover { top: calc(50% + var(--_gap)); }
+.text-center .lume-popover { left: 50%; transform: translateX(-50%); }
+.text-left .lume-popover { right: calc(50% + var(--_gap)); text-align: right; }
+.text-right .lume-popover { left: calc(50% + var(--_gap)); text-align: left; }
+
+/* ---------- animations ---------- */
+
+.lume-circle.animate-in { animation: lume-grow 600ms cubic-bezier(0.22, 1, 0.36, 1); }
+.lume-circle.animate-out { animation: lume-shrink-out 300ms ease-in forwards; }
+.lume-backdrop.animate-in { animation: lume-backdrop-grow 800ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.lume-backdrop.animate-out { animation: lume-backdrop-shrink 400ms ease-out forwards; }
+
+@keyframes lume-grow {
+  0% { transform: translate(-50%, -50%) scale(0); }
+  80% { transform: translate(-50%, -50%) scale(1.05); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes lume-shrink-out {
+  0% { transform: translate(-50%, -50%) scale(1); }
+  25% { transform: translate(-50%, -50%) scale(1.2); }
+  50% { transform: translate(-50%, -50%) scale(0.7); }
+  100% { transform: translate(-50%, -50%) scale(0.1); opacity: 0; }
+}
+
+@keyframes lume-backdrop-grow {
+  from { transform: translate(-50%, -50%) scale(0); }
+  to { transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes lume-backdrop-shrink {
+  from { transform: translate(-50%, -50%) scale(1); }
+  to { transform: translate(-50%, -50%) scale(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lume-circle.animate-in,
+  .lume-circle.animate-out,
+  .lume-backdrop.animate-in,
+  .lume-backdrop.animate-out {
+    animation-duration: 1ms;
+  }
+  .lume-backdrop.animate-in { transform: translate(-50%, -50%) scale(1); }
+}

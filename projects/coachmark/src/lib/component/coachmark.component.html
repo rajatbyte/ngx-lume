@@ -1,0 +1,53 @@
+@if (svc.overlayVisible()) {
+  <div class="lume-overlay" [style.z-index]="config().zIndex" (click)="onBackdropClick($event)">
+    <div class="lume-backdrop" [class.animate-in]="svc.animateIn()" [class.animate-out]="svc.animateOut()"
+      [style.left.px]="svc.x()" [style.top.px]="svc.y()"></div>
+
+    @if (svc.showPopover()) {
+      <div class="lume-circle"
+        [class.text-top]="svc.textPositionY() === 'top'"
+        [class.text-bottom]="svc.textPositionY() === 'bottom'"
+        [class.text-left]="svc.textPositionX() === 'left'"
+        [class.text-right]="svc.textPositionX() === 'right'"
+        [class.text-center]="svc.textPositionX() === 'center'"
+        [class.animate-in]="svc.animateIn()" [class.animate-out]="svc.animateOut()"
+        [style.left.px]="svc.x()" [style.top.px]="svc.y()">
+
+        <div #dialog class="lume-popover" role="dialog" aria-modal="true" [attr.dir]="svc.resolvedDir()"
+          [attr.aria-labelledby]="header() ? id + '-header' : null"
+          [attr.aria-describedby]="body() ? id + '-body' : null"
+          (keydown)="onDialogKeydown($event)">
+          @if (header()) {
+            <p class="lume-popover__header" [id]="id + '-header'">{{ header() }}</p>
+          }
+          @if (body()) {
+            <p class="lume-popover__body" [id]="id + '-body'">{{ body() }}</p>
+          }
+          <div class="lume-popover__footer">
+            @if (config().showProgress && svc.inTour()) {
+              <span class="lume-popover__progress" aria-live="polite">{{ svc.progressText() }}</span>
+            }
+            @if (config().showSkip && svc.inTour() && !svc.isLastStep()) {
+              <button type="button" class="lume-btn lume-btn--outline" (click)="svc.skip()">{{ config().labels.skip }}</button>
+            }
+            <button #primary type="button" class="lume-btn lume-btn--solid" (click)="svc.next()">{{ svc.primaryLabel() }}</button>
+          </div>
+        </div>
+
+        <div class="lume-soft"></div>
+
+        <div class="lume-icon" aria-hidden="true">
+          @if (iconClasses()) {
+            <span class="lume-icon__font" [class]="iconClasses()"></span>
+          } @else {
+            <svg class="lume-icon__svg" viewBox="0 0 24 24" width="24" height="24" focusable="false">
+              <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2" />
+              <line x1="12" y1="11" x2="12" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <circle cx="12" cy="7.5" r="1.25" fill="currentColor" />
+            </svg>
+          }
+        </div>
+      </div>
+    }
+  </div>
+}

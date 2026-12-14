@@ -1,0 +1,50 @@
+name: Release
+
+# Publishes both packages to npm when a tag like v0.1.0 is pushed.
+# Needs the repository secret NPM_TOKEN (an npm "Automation" or granular publish token).
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:libs
+
+      - name: Check tag matches package versions
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          for lib in coachmark spotlight; do
+            V=$(node -p "require('./dist/$lib/package.json').version")
+            if [ "$V" != "$TAG" ]; then echo "::error::$lib is $V but tag is $TAG"; exit 1; fi
+          done
+
+      - name: Publish @ngxlume/coachmark
+        working-directory: dist/coachmark
+        run: npm publish --access public --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Publish @ngxlume/spotlight
+        working-directory: dist/spotlight
+        run: npm publish --access public --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true

@@ -1,0 +1,23 @@
+/* Demo compiles the libraries from source (projects/coachmark/src, projects/spotlight/src) so edits show up live in `ng serve demo`.
+   To test the built packages instead, remove "paths" here; the root tsconfig maps them to dist/. */
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "outDir": "../../out-tsc/app",
+    "types": [],
+    "paths": {
+      "@ngxlume/coachmark": [
+        "../coachmark/src/public-api.ts"
+      ],
+      "@ngxlume/spotlight": [
+        "../spotlight/src/public-api.ts"
+      ]
+    }
+  },
+  "include": [
+    "src/**/*.ts"
+  ],
+  "exclude": [
+    "src/**/*.spec.ts"
+  ]
+}
