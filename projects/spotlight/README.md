@@ -2,6 +2,8 @@
 
 Highlights elements on the page with an animated halo, for Angular 20+. Click an element to toggle its highlight, or run an ordered tour. Works with or without Ionic and zone.js.
 
+**[Live demo](https://rajatbyte.github.io/ngx-lume/)** · [Documentation](https://github.com/rajatbyte/ngx-lume/blob/main/DOCUMENTATION.md)
+
 ## Requirements
 
 | | Supported |
@@ -115,7 +117,7 @@ All colour variables accept any CSS colour: `#hex` (including `#rrggbbaa`), `rgb
 
 ## Documentation
 
-Full guide, themes and troubleshooting: `DOCUMENTATION.md` in the ngxlume repository.
+Full guide, themes and troubleshooting: [DOCUMENTATION.md](https://github.com/rajatbyte/ngx-lume/blob/main/DOCUMENTATION.md). Live demo: https://rajatbyte.github.io/ngx-lume/
 
 ## License
 

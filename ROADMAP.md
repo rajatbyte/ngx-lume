@@ -2,7 +2,7 @@
 
 Goal: `@ngxlume/coachmark` and `@ngxlume/spotlight` as standalone libraries that any Angular 20+ app can install and configure.
 
-_Status (14 Dec 2026): feature-complete for 1.0.0 — 32 unit tests, demo app, install check in an Angular 20.3 app. Not yet published._
+_Status (14 Dec 2026): **1.0.0 published** — `@ngxlume/coachmark` and `@ngxlume/spotlight` on npm, GitHub release v1.0.0, releases via npm Trusted Publishing._
 
 See [README.md](README.md) for usage, [CHANGELOG.md](CHANGELOG.md) for changes and [PUBLISHING.md](PUBLISHING.md) for releasing.
 
@@ -24,12 +24,14 @@ See [README.md](README.md) for usage, [CHANGELOG.md](CHANGELOG.md) for changes a
 - [x] Colour variables for text, buttons, both circles, ring and backdrop.
 - [x] READMEs, CHANGELOG, LICENSE, contributing and publishing docs, CI and release workflows.
 
-## Before the first release
+## Release setup
 
 - [x] GitHub repository URL in both `projects/*/package.json` (`repository`, `homepage`, `bugs`).
 - [x] npm organisation `ngxlume` created.
-- [ ] Publish 1.0.0 by hand, then set up npm Trusted Publishing for both packages (see PUBLISHING.md).
+- [x] Published 1.0.0; npm Trusted Publishing set up for both packages, bypass tokens disallowed.
 - [x] Commit, push, tag `v1.0.0`.
+
+- [x] Live demo on GitHub Pages (`.github/workflows/pages.yml`): https://rajatbyte.github.io/ngx-lume/
 
 ## Ideas for later
 

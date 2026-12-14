@@ -5,6 +5,11 @@
       ngxlume
       <span class="chip">v{{ version }}</span>
     </a>
+    <nav class="links" aria-label="Project links">
+      <a href="https://github.com/rajatbyte/ngx-lume/blob/main/DOCUMENTATION.md" target="_blank" rel="noopener">Docs</a>
+      <a href="https://www.npmjs.com/package/@ngxlume/coachmark" target="_blank" rel="noopener">npm</a>
+      <a href="https://github.com/rajatbyte/ngx-lume" target="_blank" rel="noopener">GitHub</a>
+    </nav>
     <div class="theme-switch" role="radiogroup" aria-label="Theme">
       @for (t of themes; track t.id) {
         <button type="button" role="radio" [attr.aria-checked]="themeId() === t.id" [class.on]="themeId() === t.id" (click)="selectTheme(t.id)">
@@ -220,7 +225,7 @@
     </demo-example>
 
     <footer class="footer">
-      <p>MIT licensed · Angular 20 & 21 · <code>&#64;ngxlume/coachmark</code> · <code>&#64;ngxlume/spotlight</code></p>
+      <p>MIT licensed · Angular 20 & 21 · <a href="https://github.com/rajatbyte/ngx-lume">GitHub</a> · <a href="https://www.npmjs.com/package/@ngxlume/coachmark">&#64;ngxlume/coachmark</a> · <a href="https://www.npmjs.com/package/@ngxlume/spotlight">&#64;ngxlume/spotlight</a></p>
     </footer>
   </main>
 </div>

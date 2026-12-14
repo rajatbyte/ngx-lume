@@ -2,6 +2,8 @@
 
 A circular coachmark overlay for Angular 20+ that points at an element with a header, body and buttons. Open it on click, or run a step-by-step tour. Works with or without Ionic and zone.js.
 
+**[Live demo](https://rajatbyte.github.io/ngx-lume/)** · [Documentation](https://github.com/rajatbyte/ngx-lume/blob/main/DOCUMENTATION.md)
+
 ## Requirements
 
 | | Supported |
@@ -161,7 +163,7 @@ The popover is a `role="dialog"` with `aria-modal`. Focus moves to the main butt
 
 ## Documentation
 
-Full guide, themes and troubleshooting: `DOCUMENTATION.md` in the ngxlume repository.
+Full guide, themes and troubleshooting: [DOCUMENTATION.md](https://github.com/rajatbyte/ngx-lume/blob/main/DOCUMENTATION.md). Live demo: https://rajatbyte.github.io/ngx-lume/
 
 ## License
 

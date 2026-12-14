@@ -16,6 +16,11 @@
 .brand__mark { width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #fff 0 28%, var(--accent) 30% 100%); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
 .chip { font-size: 11px; font-weight: 600; color: var(--muted); background: var(--subtle); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
 
+.links { display: flex; gap: 4px; margin-left: auto; }
+.links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; padding: 6px 10px; border-radius: 8px; }
+.links a:hover { color: var(--ink); background: var(--subtle); }
+.footer a { color: inherit; }
+@media (max-width: 640px) { .links { display: none; } }
 .theme-switch { display: inline-flex; gap: 4px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 3px; }
 .theme-switch button { display: inline-flex; align-items: center; gap: 8px; border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 500; color: var(--muted); padding: 6px 12px; border-radius: 9px; cursor: pointer; }
 .theme-switch button.on { background: var(--subtle); color: var(--ink); }

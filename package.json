@@ -15,7 +15,8 @@
     "test:spotlight": "ng test spotlight --watch=false",
     "build:demo": "ng build demo",
     "pack:libs": "npm run build:libs && cd dist/coachmark && npm pack && cd ../spotlight && npm pack",
-    "release:check": "npm test && npm run build:libs && npm run build:demo && cd dist/coachmark && npm publish --dry-run && cd ../spotlight && npm publish --dry-run"
+    "release:check": "npm test && npm run build:libs && npm run build:demo && cd dist/coachmark && npm publish --dry-run && cd ../spotlight && npm publish --dry-run",
+    "build:pages": "ng build demo --base-href /ngx-lume/"
   },
   "private": true,
   "packageManager": "npm@10.9.4",

@@ -7,6 +7,8 @@
 
 Lightweight onboarding for Angular: **coachmarks** and **spotlights**, with no dependencies.
 
+**[Live demo →](https://rajatbyte.github.io/ngx-lume/)**
+
 | Package | What it does |
 |---|---|
 | [`@ngxlume/coachmark`](projects/coachmark/README.md) | A circular overlay that points at an element with a header, body and buttons. Open it on click or run a guided tour. |
@@ -61,6 +63,8 @@ export class Home {
 The full guide — configuration options, CSS variables, themes, API, accessibility, RTL, Ionic/SSR notes and troubleshooting — is in **[DOCUMENTATION.md](DOCUMENTATION.md)**.
 
 ## Demo
+
+Try every feature, theme and option at **https://rajatbyte.github.io/ngx-lume/**, or run it locally:
 
 ```bash
 git clone https://github.com/rajatbyte/ngx-lume.git && cd ngx-lume
