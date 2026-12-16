@@ -24,7 +24,7 @@ export class App {
   private readonly coachmark = inject(CoachmarkService);
   private readonly spotlight = inject(SpotlightService);
 
-  protected readonly version = '1.0.0';
+  protected readonly version = '1.0.1';
   protected readonly install = 'npm install @ngxlume/coachmark @ngxlume/spotlight';
   protected readonly installCopied = signal(false);
 

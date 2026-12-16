@@ -1,6 +1,6 @@
 {
   "name": "ngxlume",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -47,5 +47,6 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/rajatbyte/ngx-lume.git"
-  }
+  },
+  "homepage": "https://rajatbyte.github.io/ngx-lume/"
 }

@@ -1,6 +1,6 @@
 # ngxlume documentation
 
-Version 1.0.0 · Angular 20 and 21 · MIT · [Live demo](https://rajatbyte.github.io/ngx-lume/)
+Version 1.0.1 · Angular 20 and 21 · MIT · [Live demo](https://rajatbyte.github.io/ngx-lume/)
 
 ngxlume is two small, independent Angular libraries for in-app onboarding:
 

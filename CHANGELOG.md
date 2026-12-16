@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 — 2026-12-16
+
+### Changed
+- npm package homepage now points to the live demo: https://rajatbyte.github.io/ngx-lume/
+- Package READMEs link to the live demo and the full documentation.
+
 ## 1.0.0 — 2026-12-14
 
 First version as standalone, installable libraries (previously an in-app plugin).
